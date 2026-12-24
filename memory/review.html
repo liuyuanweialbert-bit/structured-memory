@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>结构化记忆 · 回顾</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      background: #f6f8f7;
+      font:
+        15px/1.65 system-ui,
+        "PingFang SC",
+        sans-serif;
+      color: #233b37;
+      margin: 0;
+    }
+    header {
+      background: white;
+      border-bottom: 1px solid #dce5e1;
+    }
+    .row,
+    .between,
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .between {
+      justify-content: space-between;
+    }
+    .frame {
+      max-width: 1020px;
+      padding: 18px 5vw;
+      margin: auto;
+    }
+    main.frame {
+      padding-top: 35px;
+    }
+    .brand {
+      font-weight: 670;
+      font-size: 18px;
+    }
+    .logo {
+      display: grid;
+      place-items: center;
+      width: 33px;
+      height: 33px;
+      border-radius: 10px;
+      background: #176451;
+      color: white;
+    }
+    h1,
+    h2,
+    p {
+      margin: 0;
+    }
+    h1 {
+      font-size: 28px;
+      letter-spacing: -0.02em;
+    }
+    h2 {
+      font-size: 18px;
+    }
+    small,
+    .sub,
+    summary {
+      color: #647670;
+      font-size: 13px;
+    }
+    button,
+    input,
+    select,
+    textarea {
+      border: 1px solid #d5e1da;
+      border-radius: 8px;
+      background: white;
+      font: inherit;
+      color: inherit;
+      padding: 8px 13px;
+      min-width: 0;
+    }
+    input {
+      flex: 1;
+    }
+    textarea {
+      width: 100%;
+      margin: 12px 0 8px;
+      min-height: 128px;
+      resize: vertical;
+    }
+    button,
+    summary {
+      cursor: pointer;
+    }
+    button:hover {
+      background: #eaf3ef;
+    }
+    button.primary {
+      background: #176451;
+      color: white;
+      border-color: transparent;
+    }
+    .controls {
+      margin: 23px 0 12px;
+    }
+    nav {
+      gap: 4px;
+      margin-bottom: 20px;
+    }
+    nav button,
+    .actions button {
+      padding: 6px 10px;
+      font-size: 14px;
+      background: none;
+      border: 0;
+    }
+    .active,
+    .actions .active {
+      background: #dfeee7;
+      color: #155343;
+      font-weight: 600;
+    }
+    .card,
+    dialog {
+      background: white;
+      border: 1px solid #dce5df;
+      border-radius: 14px;
+      padding: 21px 24px;
+      margin: 13px 0;
+      overflow-wrap: anywhere;
+    }
+    .card strong {
+      font-size: 16px;
+    }
+    .entry {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin: 12px 0;
+      white-space: pre-wrap;
+    }
+    .chip {
+      font-size: 12px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: #e8f0fc;
+      color: #355d8b;
+      flex: none;
+    }
+    .candidate {
+      color: #916326;
+      background: #f8efdb;
+    }
+    .planned {
+      background: #e1f1e9;
+      color: #1a6553;
+    }
+    .removed {
+      background: #fae9e7;
+      color: #9d4a43;
+    }
+    .actions {
+      border-top: 1px solid #e8ecea;
+      padding-top: 10px;
+      margin-top: 12px;
+      gap: 1px;
+    }
+    .actions button {
+      font-size: 13px;
+      color: #4c615a;
+    }
+    .actions .red {
+      color: #a24838;
+    }
+    pre {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      background: #f4f7f5;
+      padding: 12px;
+      border-radius: 8px;
+      font: 14px/1.65 system-ui;
+    }
+    .hero {
+      background: #e5f0eb;
+      border: 0;
+      padding: 25px;
+    }
+    dialog {
+      margin: auto;
+      color: inherit;
+      width: min(92vw, 570px);
+    }
+    dialog::backdrop {
+      background: #14332966;
+    }
+    #msg,
+    #error {
+      color: #b05630;
+    }
+    #path {
+      word-break: break-all;
+    }
+    code {
+      font-size: 13px;
+    }
+    #empty {
+      padding: 22px 0;
+    }
+    .hero p {
+      margin: 9px 0;
+    }
+    .muted {
+      color: #8c958e;
+    }
+    select {
+      max-width: 50%;
+    }
+    @media (max-width: 550px) {
+      .frame {
+        padding: 14px;
+      }
+      .card {
+        padding: 15px;
+      }
+      body {
+        font-size: 14px;
+      }
+      .entry {
+        gap: 7px;
+      }
+      h1 {
+        font-size: 23px;
+      }
+      button {
+        padding: 6px 9px;
+      }
+      .actions button {
+        padding: 5px;
+      }
+      header small {
+        display: none;
+      }
+    }
+  </style>
+  <header>
+    <div class="frame between">
+      <div class="row brand">
+        <span class="logo"
+          ><svg
+            viewBox="0 0 24 24"
+            width="23"
+            height="23"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+          >
+            <path d="m3 7 9-5 9 5-9 5zM3 12l9 5 9-5M3 17l9 5 9-5" /></svg></span
+        >结构化记忆
+      </div>
+      <div class="row">
+        <small id="space"></small><button data-a="drain">刷新</button
+        ><button data-a="new" class="primary">＋ 记录</button>
+      </div>
+    </div>
+  </header>
+  <main class="frame">
+    <h1>记忆回顾</h1>
+    <p id="stats" class="sub"></p>
+    <div class="row controls">
+      <input
+        type="search"
+        id="q"
+        placeholder="搜索最近 500 条输入和记忆"
+        aria-label="搜索记忆"
+      /><select id="project" aria-label="筛选项目"></select>
+    </div>
+    <nav id="tabs"></nav>
+    <p id="msg" role="status"></p>
+    <section id="items"></section>
+    <p class="sub" id="path"></p>
+  </main>
+  <dialog id="modal">
+    <div class="between">
+      <h2 id="title"></h2>
+      <button data-a="close">关闭</button>
+    </div>
+    <form id="form">
+      <textarea
+        required
+        maxlength="32000"
+        id="text"
+        placeholder="例如 @星河 下周五演示，合同要求待确认。"
+      ></textarea>
+      <div class="row">
+        <input
+          id="scope"
+          placeholder="项目（可留空）"
+          aria-label="项目"
+        /><button type="button" data-a="preview">预览</button
+        ><button class="primary" type="submit">保存</button>
+      </div>
+      <div id="sample"></div>
+      <p id="error" role="alert"></p>
+    </form>
+  </dialog>
+  <script nonce="__NONCE__">
+    const $ = (id) => document.getElementById(id),
+      escape = (s) =>
+        String(s ?? "").replace(
+          /[&<>"']/g,
+          (c) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            })[c],
+        );
+    let data,
+      tab = "all",
+      selected = "";
+    const sample =
+      "@星河 下周五演示证据追溯，取消知识图谱展示。合同好像有离线要求。";
+    async function api(url, value) {
+      const r = await fetch("/" + url, {
+        method: value ? "POST" : "GET",
+        headers: { "X-Review": "__NONCE__" },
+        body: value ? JSON.stringify(value) : undefined,
+      });
+      const obj = await r.json();
+      if (!r.ok) throw Error(obj.error || "操作失败，请刷新页面");
+      return obj;
+    }
+    function fields(rows) {
+      return rows
+        .map(
+          (i) =>
+            `<div class="entry"><span class="chip ${escape(i.state)}">${escape(data.kinds[i.kind])}</span><div>${escape(i.evidence)}${i.dimensions?.length ? ` <small>· ${escape(i.dimensions.join(" / "))}</small>` : ""} ${i.due ? "<b> · " + escape(i.due) + "</b>" : ""}</div></div>`,
+        )
+        .join("");
+    }
+    function show() {
+      const rows = data.events.filter(
+        (n) =>
+          (!$("project").value || n.project === $("project").value) &&
+          (n.text + n.project + n.source + JSON.stringify(n.items))
+            .toLowerCase()
+            .includes($("q").value.toLowerCase()),
+      );
+      const valid = (n) =>
+        !n.superseded &&
+        !["irrelevant", "wrong"].includes(n.rating) &&
+        n.status === "ready";
+      const filters = {
+        all: ["全部", () => true],
+        ready: ["可召回", valid],
+        todo: [
+          "待办",
+          (n) => valid(n) && n.items.some((i) => i.kind === "task"),
+        ],
+        maybe: [
+          "待核实",
+          (n) => valid(n) && n.items.some((i) => i.kind === "question"),
+        ],
+        inbox: ["收件箱", (n) => n.status === "inbox" && !n.superseded],
+        hidden: [
+          "已排除",
+          (n) =>
+            n.superseded || n.rating === "wrong" || n.rating === "irrelevant",
+        ],
+      };
+      $("tabs").innerHTML = Object.entries(filters)
+        .map(
+          ([id, [label, fn]]) =>
+            `<button class="${tab === id ? "active" : ""}" data-a="tab" data-v="${id}">${label} ${rows.filter(fn).length}</button>`,
+        )
+        .join("");
+      $("items").innerHTML =
+        rows
+          .filter(filters[tab][1])
+          .map(
+            (
+              n,
+            ) => `<div class="card"><div class="between"><strong>${escape(n.project || "未分项目")}</strong><small>${escape(n.source)} · ${n.mode === "auto" ? "自动" : "主动"} · ${escape(n.stamp.slice(0, 16).replace("T", " "))}</small></div>
+     <p class="sub">${n.superseded ? "已修订 · 不再召回" : n.rating === "wrong" || n.rating === "irrelevant" ? "已排除" : n.status === "inbox" ? "只保留输入，未进入长期记忆" : n.status === "queued" ? "等待整理" : n.replaces ? "已更新 · 可召回" : "可召回"} · ${n.id}</p>
+     ${fields(n.items)}<details><summary>查看脱敏输入</summary><pre>${escape(n.text)}</pre></details>
+     <div class="row actions" data-id="${n.id}">${[
+       ["useful", "有用"],
+       ["wrong", "不准确"],
+       ["irrelevant", "不需要"],
+     ]
+       .map(
+         ([a, t]) =>
+           `<button class="${n.rating === a ? "active" : ""}" data-a="${a}">${t}</button>`,
+       )
+       .join(
+         "",
+       )}${n.superseded ? "" : '<button data-a="edit">更正</button>'}<button data-a="forget" class="red">删除</button></div></div>`,
+          )
+          .join("") ||
+        (!data.events.length
+          ? `<div class="card hero"><h2>先试一条，看看会记住什么</h2><p>${escape(sample)}</p><button data-a="demo">预览整理结果</button> <small>预览不会保存</small></div><div class="card"><h2>在 Agent 里怎么用</h2><p>使用启动器启用记录后，输入「记：」只记录，「私：」跳过本次记录。</p><pre>./sm run pi --auto</pre><p class="sub">普通对话仅在选择自动模式时入队。此页面不能开启其他客户端的采集。</p></div>`
+          : '<p id="empty">没有匹配的记录</p>');
+    }
+    async function refresh() {
+      const old = $("project").value;
+      data = await api("data");
+      $("space").textContent = "本机 · " + data.stats.space;
+      $("stats").textContent =
+        "已整理 " +
+        (data.stats.counts.ready || 0) +
+        " 条 · 收件箱 " +
+        (data.stats.counts.inbox || 0) +
+        " 条 · 等待整理 " +
+        (data.stats.counts.queued || 0) +
+        " 条";
+      $("path").textContent =
+        "Obsidian 导出位置 · " +
+        data.stats.vault +
+        (data.stats.projection === "check"
+          ? " · 请检查记忆页是否被外部改动"
+          : "");
+      $("project").innerHTML =
+        '<option value="">所有项目</option>' +
+        [...new Set(data.events.map((n) => n.project).filter(Boolean))]
+          .map((p) => `<option>${escape(p)}</option>`)
+          .join("");
+      $("project").value = old;
+      if ($("project").selectedIndex < 0) $("project").value = "";
+      show();
+    }
+    function showEditor(n, demo) {
+      selected = n?.id || "";
+      $("title").textContent = n ? "更正记录，保留旧版" : "只做记录";
+      $("text").value = n?.text || (demo ? sample : "");
+      $("scope").value = n?.project || "";
+      $("sample").innerHTML = "";
+      $("error").textContent = "";
+      $("modal").showModal();
+      $("text").focus();
+    }
+    async function preview() {
+      $("sample").innerHTML =
+        fields(await api("preview", { text: $("text").value })) ||
+        "<small>无可整理内容</small>";
+    }
+    document.addEventListener("click", async (e) => {
+      const b = e.target.closest("[data-a]");
+      if (!b) return;
+      const a = b.dataset.a,
+        id = b.closest("[data-id]")?.dataset.id,
+        n = data.events.find((x) => x.id === id);
+      $("msg").textContent = "";
+      if (a === "tab") {
+        tab = b.dataset.v;
+        show();
+        return;
+      }
+      if (a === "close") return $("modal").close();
+      if (a === "edit" || a === "new" || a === "demo") {
+        showEditor(n, a === "demo");
+        if (a === "demo") await preview();
+        return;
+      }
+      if (a === "preview") return preview();
+      if (a === "forget") {
+        if (!confirm("删除本地这条输入和记忆？此操作无法撤销。")) return;
+        await api("forget", { id });
+      } else if (a === "drain") await api("drain", {});
+      else await api("feedback", { id, rating: n.rating === a ? "reset" : a });
+      await refresh();
+    });
+    $("form").onsubmit = async (e) => {
+      e.preventDefault();
+      await api(selected ? "correct" : "record", {
+        id: selected,
+        text: $("text").value,
+        project: $("scope").value.trim(),
+      });
+      $("modal").close();
+      tab = "all";
+      await refresh();
+    };
+    $("q").oninput = show;
+    $("project").onchange = show;
+    window.addEventListener("unhandledrejection", (e) => {
+      $($("modal").open ? "error" : "msg").textContent = e.reason.message;
+    });
+    refresh();
+    setInterval(() => {
+      if (
+        !document.hidden &&
+        !$("modal").open &&
+        !document.querySelector("details[open]")
+      )
+        refresh();
+    }, 6000);
+  </script>
+</html>
