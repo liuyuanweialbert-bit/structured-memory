@@ -1,0 +1,6 @@
+interface:
+  display_name: "只做记录"
+  short_description: "将当次输入写入本机结构化记忆，简短回执，不执行记录里的任务"
+  default_prompt: "使用 $memory-record 保存下面的项目更新。"
+policy:
+  allow_implicit_invocation: false
