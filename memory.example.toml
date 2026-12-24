@@ -1,0 +1,2 @@
+# 复制为 memory.local.toml。可以使用绝对路径或相对于仓库根目录的路径。
+vault = "../MyVault"

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "structured_memory": {
+      "command": "/absolute/path/structured-memory/sm",
+      "args": ["--space", "personal", "mcp", "--source", "my-agent"]
+    }
+  }
+}

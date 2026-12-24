@@ -1,0 +1,12 @@
+[project]
+name = "structured-memory-local"
+version = "0.1.0"
+description = "A local, host-independent structured event journal"
+requires-python = ">=3.11"
+dependencies = ["mcp>=1.22,<2","pyyaml>=6.0.2"]
+
+[dependency-groups]
+dev = ["pytest>=8","ruff>=0.12"]
+
+[tool.pytest.ini_options]
+pythonpath=["."]
